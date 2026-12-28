@@ -1047,6 +1047,8 @@ Real games often ship with multiple platform SDKs in the same build (Yes2SDK + P
 
 ## Contributing
 
+`bash 'scripts~/checks.sh'` runs the Node checks that CI runs.
+
 After cloning, point Git at the committed hooks once:
 
 ```bash
@@ -1055,7 +1057,7 @@ git config core.hooksPath .githooks
 
 `.githooks/pre-push` then refuses a direct push to the default branch, so changes go through a pull request and face `YES2 Unity Required CI`.
 
-**It is a soft guard, not enforcement.** It fires only in a clone that has run the command above, and `git push --no-verify` bypasses it outright. Nothing protects `main` server-side: this organization's plan and the deliberately uniform cross-SDK contract mean there is no branch protection, no ruleset and no CODEOWNERS gate on any Yes2 SDK (yes2games/yes2dashboard#141 sections 3 and 14). Read the checklist as "a mistake is caught", never as "`main` is protected".
+**It is a soft guard, not enforcement.** It fires only in a clone that has run the command above, and `git push --no-verify` bypasses it outright. On the server, a ruleset on `main` asks for a pull request, with a bypass for admins, and requires no check and no review. Read a green checklist as "a mistake is caught", never as "safe to merge".
 
 `ci~/core-contracts/` is an unchanged copy of `contracts/` from yes2games/yes2sdk-core, and `ci~/core-contracts.lock.json` records the Core commit and the aggregate digest of that copy. The `Core contracts lock` job runs `node 'ci~/verify-core-contracts.mjs'` and fails when a vendored byte differs. EditMode tests run every fixture through the control plane reader. To update the copy, replace the directory with Core's `contracts/` at the new commit, set `commit` and `aggregate` in the lock to that commit and its `CONTRACTS.json` `aggregate`, and run the script.
 
