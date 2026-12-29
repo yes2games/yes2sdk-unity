@@ -345,6 +345,21 @@ test('session wrapper setSessionDataFromJson parses a string and warns on bad JS
   assert.equal(JSON.stringify(session._data), '{"k":2}');
 });
 
+for (const [label, systemInfo, expected] of [
+  ['the CrazyGames locale', { countryCode: 'BE', locale: 'en-US' }, 'en-US'],
+  ['the browser language when locale is missing', { countryCode: 'BE' }, 'en'],
+  ['the browser language when systemInfo is missing', undefined, 'en'],
+]) {
+  test(`session wrapper getLocale returns ${label}, never the country code`, async () => {
+    const sb = createSandbox(['Yes2SDKPlatformInit.jslib']);
+    sb.window.CrazyGames = { SDK: { user: { systemInfo } } };
+    sb.window.__y2 = { log() {}, warn() {}, error() {} };
+    sb.window.__yes2PlatformInit();
+    sb.window.Yes2SDK._sdk = sb.window.CrazyGames.SDK;
+    assert.equal(sb.window.Yes2SDK.session.getLocale(), expected);
+  });
+}
+
 test('harness UTF8ToString throws on a raw string so a missing UTF8ToString cannot pass', async () => {
   const sb = createSandbox([{ name: 'Fake.jslib', source: `mergeInto(LibraryManager.library, {
     Fake_ForgetJS: function(p) { return p; },
