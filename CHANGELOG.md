@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.14.1](https://github.com/yes2games/yes2sdk-unity/compare/v2.14.0...v2.14.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **crazygames:** return the language from the fallback GetLocale ([#150](https://github.com/yes2games/yes2sdk-unity/issues/150)) ([854ed9b](https://github.com/yes2games/yes2sdk-unity/commit/854ed9b677c690116d5869d34f9817453170a754))
+
 ## [2.14.0](https://github.com/yes2games/yes2sdk-unity/compare/v2.13.0...v2.14.0) (2026-11-17)
 
 
