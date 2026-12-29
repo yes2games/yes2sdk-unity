@@ -289,7 +289,7 @@ mergeInto(LibraryManager.library, {
 
                 getLocale: function() {
                     var info = this._getSystemInfo();
-                    return (info && info.countryCode) || navigator.language || 'en';
+                    return (info && info.locale) || navigator.language || 'en';
                 },
 
                 getCountry: function() {
